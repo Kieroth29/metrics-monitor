@@ -1,0 +1,28 @@
+[project]
+name = "metrics-monitor"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Marcos Vinícius Queiroz de Sant'Ana Filho", email = "kieroth29@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "docker>=7.2.0",
+    "grpcio>=1.86.1",
+    "psutil>=7.2.2",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+collector = "metrics_monitor.collector:main"
+agent = "metrics_monitor.agent:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "grpcio-tools>=1.86.1",
+]
